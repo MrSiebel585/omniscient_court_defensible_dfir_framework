@@ -221,4 +221,4 @@ Final Note
 
 Omniscient is built for people who think deeply, work methodically, and refuse to outsource judgment to machines.
 
-If that’s you — you’re in the right place.
+If that’s you — you’re in the right place. - https://nexusinstruments.store/
