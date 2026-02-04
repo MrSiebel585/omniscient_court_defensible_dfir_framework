@@ -1,162 +1,140 @@
-# Omniscient
-Court-defensible, AI-augmented investigative &amp; operational intelligence framework
+# Omniscient  
+**Court-defensible, AI-augmented investigative & operational intelligence framework**
 
-Omniscient
+Omniscient is an **offline-first, Linux-native intelligence system** designed to help professionals collect, analyze, and reason over complex information **without sacrificing evidentiary integrity, auditability, or human decision authority**.
 
-Court-defensible, AI-augmented investigative & operational intelligence framework
+It combines deterministic system controls with **local AI assistance** (LM Studio / Ollama) to create **continuous, memory-aware workflows** for investigations, research, operations, and technical analysis.
 
-Omniscient is an offline-first, Linux-native intelligence system designed to help professionals collect, analyze, and reason over complex information without sacrificing evidentiary integrity, auditability, or human decision authority.
+> **AI assists. Humans decide. Evidence stays pristine.**
 
-It combines deterministic system controls with local AI assistance (LM Studio / Ollama) to create continuous, memory-aware workflows for investigations, research, operations, and technical analysis.
+---
 
-AI assists. Humans decide. Evidence stays pristine.
-
-Core Philosophy
+## Core Philosophy
 
 Omniscient is built around a few non-negotiable principles:
 
-Original data is never altered
-
-AI output is advisory, not authoritative
-
-All actions are traceable
-
-Everything works offline
-
-Memory is explicit, inspectable, and revocable
-
-The operator remains in control
+- Original data is never altered  
+- AI output is advisory, not authoritative  
+- All actions are traceable  
+- Everything works offline  
+- Memory is explicit, inspectable, and revocable  
+- The operator remains in control  
 
 This makes Omniscient suitable for:
 
-Investigations & OSINT
+- Investigations & OSINT  
+- DFIR & log analysis  
+- Research & long-running technical projects  
+- Regulated or adversarial environments  
+- Anyone who needs AI **without surrendering control**
 
-DFIR & log analysis
+---
 
-Research & long-running technical projects
+## What Omniscient Is (and Is Not)
 
-Regulated or adversarial environments
+### ✔ What it *is*
+- A **control plane** for AI-assisted workflows  
+- A **conversation-aware system** that remembers prior work  
+- A **framework**, not a chatbot  
+- **Local-model first** (LM Studio, Ollama)  
+- Designed for **long-term projects**, not one-off prompts  
 
-Anyone who needs AI without surrendering control
+### ✘ What it is *not*
+- A hosted SaaS  
+- A black-box AI agent  
+- A system that modifies evidence  
+- A replacement for human judgment  
+- A fine-tuning platform (by default)  
 
-What Omniscient Is (and Is Not)
-✔ What it is
+---
 
-A control plane for AI-assisted workflows
+## Architecture Overview
 
-A conversation-aware system that remembers prior work
 
-A framework, not a chatbot
 
-Local-model first (LM Studio, Ollama)
-
-Designed for long-term projects, not one-off prompts
-
-✘ What it is not
-
-A hosted SaaS
-
-A black-box AI agent
-
-A system that modifies evidence
-
-A replacement for human judgment
-
-A fine-tuning platform (by default)
-
-Architecture Overview
 /opt/omniscient/
-├── bin/                    # omniscientctl (primary control plane)
-├── ai/                     # AI pipelines & adapters
+├── bin/ # omniscientctl (primary control plane)
+├── ai/ # AI pipelines & adapters
 ├── logs/
-│   ├── ai/
-│   │   └── sessions/       # Persistent conversation memory (JSON)
-│   └── system/             # Execution & audit logs
+│ ├── ai/
+│ │ └── sessions/ # Persistent conversation memory (JSON)
+│ └── system/ # Execution & audit logs
 ├── data/
-│   ├── ingest/             # Training / reference material
-│   └── index/              # Vector & metadata stores (optional)
-├── modules/                # Pluggable capability modules
-└── ui/                     # Optional Streamlit / web interfaces
+│ ├── ingest/ # Training / reference material
+│ └── index/ # Vector & metadata stores (optional)
+├── modules/ # Pluggable capability modules
+└── ui/ # Optional Streamlit / web interfaces
 
-Bash controls the system
 
-Python observes, analyzes, and summarizes
+Design boundaries:
 
-AI never controls system state
+- **Bash controls the system**  
+- **Python observes, analyzes, and summarizes**  
+- **AI never controls system state**
 
-Conversational Memory (LM Studio)
+---
 
-Omniscient supports persistent, inspectable conversations with LM Studio.
+## Conversational Memory (LM Studio)
 
-This is not model fine-tuning. Instead, Omniscient uses:
+Omniscient supports **persistent, inspectable conversations** with LM Studio.
 
-Conversation replay
+This is **not model fine-tuning**. Instead, Omniscient uses:
 
-Session persistence
+- Conversation replay  
+- Session persistence  
+- Optional summarization  
+- Retrieval-Augmented Generation (RAG)  
 
-Optional summarization
-
-Retrieval-augmented context (RAG)
-
-How it works
-
-Each conversation is stored as a JSON session
-
-New prompts automatically include prior context
-
-Sessions can be listed, reviewed, summarized, archived, or deleted
-
-Memory is explicit, not hidden
+### How it works
+- Each conversation is stored as a **JSON session**
+- New prompts automatically include prior context
+- Sessions can be listed, reviewed, summarized, archived, or deleted
+- Memory is **explicit**, not hidden
 
 Example session file:
 
+
 /opt/omniscient/logs/ai/sessions/lmstudio_project_alpha.json
-Why this matters
 
+
+### Why this matters
 You can:
+- Pick up where you left off **days or weeks later**
+- Ask *“What did we conclude last time?”*
+- Keep project-specific reasoning intact
+- Avoid re-explaining complex work
 
-Pick up where you left off days or weeks later
+---
 
-Ask “What did we conclude last time?”
+## Training Data & Knowledge Recall
 
-Keep project-specific reasoning intact
+Omniscient does **not silently retrain models**.
 
-Avoid re-explaining complex work
+Instead, it supports **controlled knowledge grounding** via:
 
-Training Data & Knowledge Recall
-
-Omniscient does not silently retrain models.
-
-Instead, it supports controlled knowledge grounding via:
-
-Document ingestion
-
-Vector embeddings
-
-Retrieval-Augmented Generation (RAG)
+- Document ingestion  
+- Vector embeddings  
+- Retrieval-Augmented Generation (RAG)  
 
 This allows LM Studio conversations to:
-
-Reference previously ingested material
-
-Answer questions based on your data
-
-Maintain separation between source data and AI output
+- Reference **previously ingested material**
+- Answer questions based on **your data**
+- Maintain strict separation between **source data** and **AI output**
 
 You always know:
+- What data was used  
+- When it was ingested  
+- How it influenced a response  
 
-What data was used
+---
 
-When it was ingested
+## CLI: `omniscientctl`
 
-How it influenced a response
+`omniscientctl` is the heart of the system.
 
-CLI: omniscientctl
+### Example commands
 
-omniscientctl is the heart of the system.
-
-Example commands:
-
+```bash
 # Talk to LM Studio with memory
 omniscientctl ai lmstudio-chat project_alpha "Summarize our findings so far"
 
@@ -168,6 +146,7 @@ omniscientctl ai session list
 omniscientctl ai session view project_alpha
 omniscientctl ai session summarize project_alpha
 omniscientctl ai session archive project_alpha
+
 
 The CLI is designed to be:
 
@@ -242,4 +221,4 @@ Final Note
 
 Omniscient is built for people who think deeply, work methodically, and refuse to outsource judgment to machines.
 
-If that’s you—you’re in the right place.
+If that’s you — you’re in the right place.
